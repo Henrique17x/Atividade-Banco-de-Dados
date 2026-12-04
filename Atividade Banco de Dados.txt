@@ -263,7 +263,7 @@ db("sample_mflix").collection("movies").aggregate([
 db("sample_mflix").collection("comments").aggregate([
   {
     $match: {
-      name: "NOME DO USUARIO"
+      name: "Taylor Scott"
     }
   }
 ]);
