@@ -1,0 +1,768 @@
+db("sample_mflix").collection("movies").find()
+
+db("sample_mflix").collection("movies").aggregate([
+    {
+        $project: {
+            title: 1,
+            year: 1,
+            _id: 0
+        }
+    }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+    {
+        $match: {
+            year: 2000
+        }
+    }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+    {
+        $match: {
+            year : {$gt: 2010}
+        }
+    }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+    {
+        $match: {
+            genres: "Action"
+        }
+    }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      runtime: { $gt: 120 }
+    }
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $limit: 10
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $skip: 10
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $sort: {
+      year: 1
+    }
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $sort: {
+      year: -1
+    }
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      title: { $regex: "Star" }
+    }
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $count: "total_filmes"
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      genres: "Comedy"
+    }
+  },
+  {
+    $count: "total_comedia"
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      "genres.2": { $exists: true }
+    }
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      "imdb.rating": { $gt: 8 }
+    }
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      "imdb.rating": { $exists: false }
+    }
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      year: { $gte: 1990, $lte: 2000 }
+    }
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      languages: "English"
+    }
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      "languages.1": { $exists: true }
+    }
+  }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      directors: "Steven Spielberg"
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      "cast.3": { $exists: true }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $project: {
+      title: 1,
+      cast: { $slice: ["$cast", 3] }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      cast: "Tom Hanks"
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      "countries.1": { $exists: true }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      "awards.wins": { $gt: 5 }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $project: {
+      title: 1,
+      quantidade_generos: { $size: "$genres" }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      "imdb.votes": { $gt: 10000 }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      "tomatoes.viewer.rating": { $gt: 4 }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $project: {
+      title: 1,
+      genres: 1,
+      "imdb.rating": 1
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $lookup: {
+      from: "comments",
+      localField: "_id",
+      foreignField: "movie_id",
+      as: "comentarios"
+    }
+  },
+  {
+    $match: {
+      "comentarios.2": { $exists: true }
+    }
+  },
+  {
+    $project: {
+      title: 1,
+      total_comentarios: { $size: "$comentarios" }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("comments").aggregate([
+  {
+    $match: {
+      name: "NOME DO USUARIO"
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $sort: {
+      "imdb.rating": -1,
+      year: -1
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      runtime: { $gte: 90, $lte: 120 }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      "awards.wins": { $gte: 1 }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      title: { $regex: "^The", $options: "i" }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      genres: { $ne: "Horror" }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      "directors.2": { $exists: true }
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      languages: "Spanish"
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $unwind: "$genres"
+  },
+  {
+    $group: {
+      _id: "$genres",
+      quantidade: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      quantidade: -1
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $match: {
+      "imdb.rating": { $exists: true }
+    }
+  },
+  {
+    $sort: {
+      "imdb.rating": -1
+    }
+  },
+  {
+    $limit: 5
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $sort: {
+      "imdb.rating": -1
+    }
+  },
+  {
+    $limit: 10
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $unwind: "$genres"
+  },
+  {
+    $group: {
+      _id: "$genres",
+      media_rating: { $avg: "$imdb.rating" }
+    }
+  },
+  {
+    $sort: {
+      media_rating: -1
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $group: {
+      _id: "$year",
+      quantidade: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      _id: 1
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $group: {
+      _id: "$year",
+      quantidade: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      quantidade: -1
+    }
+  },
+  {
+    $limit: 1
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $unwind: "$directors"
+  },
+  {
+    $group: {
+      _id: "$directors",
+      total_filmes: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      total_filmes: -1
+    }
+  },
+  {
+    $limit: 5
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $unwind: "$countries"
+  },
+  {
+    $group: {
+      _id: "$countries",
+      media_duracao: { $avg: "$runtime" }
+    }
+  },
+  {
+    $sort: {
+      media_duracao: -1
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $lookup: {
+      from: "comments",
+      localField: "_id",
+      foreignField: "movie_id",
+      as: "comentarios"
+    }
+  },
+  {
+    $project: {
+      title: 1,
+      total_comentarios: { $size: "$comentarios" }
+    }
+  },
+  {
+    $sort: {
+      total_comentarios: -1
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $lookup: {
+      from: "comments",
+      localField: "_id",
+      foreignField: "movie_id",
+      as: "comentarios"
+    }
+  },
+  {
+    $project: {
+      title: 1,
+      total_comentarios: { $size: "$comentarios" }
+    }
+  },
+  {
+    $sort: {
+      total_comentarios: -1
+    }
+  },
+  {
+    $limit: 10
+  }
+]);
+
+
+db("sample_mflix").collection("comments").aggregate([
+  {
+    $group: {
+      _id: "$name",
+      total_comentarios: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      total_comentarios: -1
+    }
+  },
+  {
+    $limit: 10
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $unwind: "$directors"
+  },
+  {
+    $group: {
+      _id: "$directors",
+      media_rating: { $avg: "$imdb.rating" }
+    }
+  },
+  {
+    $sort: {
+      media_rating: -1
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $group: {
+      _id: null,
+      media_global: { $avg: "$imdb.rating" }
+    }
+  },
+  {
+    $lookup: {
+      from: "movies",
+      let: { media: "$media_global" },
+      pipeline: [
+        {
+          $match: {
+            $expr: {
+              $gt: ["$imdb.rating", "$$media"]
+            }
+          }
+        }
+      ],
+      as: "filmes"
+    }
+  },
+  {
+    $unwind: "$filmes"
+  },
+  {
+    $replaceRoot: {
+      newRoot: "$filmes"
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $unwind: "$genres"
+  },
+  {
+    $group: {
+      _id: "$genres",
+      frequencia: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      frequencia: -1
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $project: {
+      title: 1,
+      total_atores: { $size: "$cast" }
+    }
+  },
+  {
+    $sort: {
+      total_atores: -1
+    }
+  },
+  {
+    $limit: 10
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $unwind: "$cast"
+  },
+  {
+    $group: {
+      _id: "$cast",
+      total_filmes: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      total_filmes: -1
+    }
+  },
+  {
+    $limit: 5
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $project: {
+      decada: {
+        $multiply: [
+          { $floor: { $divide: ["$year", 10] } },
+          10
+        ]
+      }
+    }
+  },
+  {
+    $group: {
+      _id: "$decada",
+      quantidade: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      _id: 1
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $sort: {
+      "awards.wins": -1
+    }
+  },
+  {
+    $limit: 10
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $project: {
+      title: 1,
+      votos: "$imdb.votes",
+      rating: "$imdb.rating"
+    }
+  },
+  {
+    $sort: {
+      votos: -1
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $project: {
+      title: 1,
+      imdb_rating: "$imdb.rating",
+      tomatoes_rating: "$tomatoes.viewer.rating",
+      diferenca: {
+        $subtract: [
+          "$imdb.rating",
+          { $multiply: ["$tomatoes.viewer.rating", 2] }
+        ]
+      }
+    }
+  },
+  {
+    $sort: {
+      diferenca: -1
+    }
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $project: {
+      title: 1,
+      imdb_rating: "$imdb.rating",
+      tomatoes_rating: "$tomatoes.viewer.rating",
+      score_combinado: {
+        $avg: [
+          "$imdb.rating",
+          { $multiply: ["$tomatoes.viewer.rating", 2] }
+        ]
+      }
+    }
+  },
+  {
+    $sort: {
+      score_combinado: -1
+    }
+  },
+  {
+    $limit: 10
+  }
+]);
+
+
+db("sample_mflix").collection("movies").aggregate([
+  {
+    $unwind: "$countries"
+  },
+  {
+    $group: {
+      _id: "$countries",
+      media_rating: { $avg: "$imdb.rating" },
+      total_filmes: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      media_rating: -1
+    }
+  },
+  {
+    $limit: 10
+  }
+]);
